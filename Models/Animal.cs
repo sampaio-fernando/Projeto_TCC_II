@@ -35,5 +35,5 @@ public class Animal
     public int VendaAnimalId { get; set; }
     public VendaAnimal? VendaAnimal { get; set; }
 
-    public ICollection<ProducaoDiaria>? ProducoesDiaria { get; set; }
+    public ICollection<AnimalProducaoDiaria>? AnimalProducaoDiaria { get; set; }
 }

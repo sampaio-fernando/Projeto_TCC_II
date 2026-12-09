@@ -3,7 +3,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace AgroLeite.Models;
 
-[Table("Propriedade")]
+[Table("Propriedades")]
 public class Propriedade
 {
     public Propriedade()

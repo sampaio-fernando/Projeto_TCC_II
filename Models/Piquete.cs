@@ -2,7 +2,7 @@
 
 namespace AgroLeite.Models;
 
-[Table("Piquete")]
+[Table("Piquetes")]
 public class Piquete
 {
     [Column("piqueteId")]
@@ -18,7 +18,7 @@ public class Piquete
     public string? TipoPastagem { get; set; }
 
     [Column("qtdAnimais")]
-    public string? QtdAnimais { get; set; }
+    public int QtdAnimais { get; set; }
 
     public int PropriedadeId { get; set; }
     public Propriedade? Propriedade { get; set; }

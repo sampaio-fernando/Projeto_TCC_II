@@ -9,7 +9,7 @@ public class ProducaoDiaria
 {
     public ProducaoDiaria()
     {
-        Animais = new Collection<Animal>();
+        AnimalProducaoDiaria = new Collection<AnimalProducaoDiaria>();
     }
 
     [Column("prodDiariaId")]
@@ -19,7 +19,7 @@ public class ProducaoDiaria
     public required string Descricao { get; set; }
 
     [Column("media")]
-    public double MediaAnimal { get; set; }
+    public decimal MediaAnimal { get; set; }
 
     [Column("dtHrInicio")]
     public DateTime DataHoraInicio { get; set; }
@@ -28,7 +28,7 @@ public class ProducaoDiaria
     public int QtdVacas { get; set; }
 
     [Column("qtdLitros")]
-    public double QtdLitros { get; set; }
+    public decimal QtdLitros { get; set; }
 
     [Column("observacao")]
     public string? Observacao { get; set; }
@@ -36,5 +36,5 @@ public class ProducaoDiaria
     public int ProducaoMensalId { get; set; }
     public ProducaoMensal? ProducaoMensal { get; set; }
 
-    public ICollection<Animal>? Animais { get; set; }
+    public ICollection<AnimalProducaoDiaria>? AnimalProducaoDiaria { get; set; }
 }
