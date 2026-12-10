@@ -3,7 +3,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace AgroLeite.Models;
 
-[Table("Estado")]
+[Table("Estados")]
 public class Estado
 {
     public Estado ()

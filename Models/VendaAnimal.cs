@@ -1,17 +1,19 @@
 ﻿using System.Collections.ObjectModel;
+using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace AgroLeite.Models;
 
-[Table("VendaAnimal")]
+[Table("VendasAnimal")]
 public class VendaAnimal
 {
     public VendaAnimal()
     {
         Animais = new Collection<Animal>();
-        ContasReceb = new Collection<ContasReceber>();
+        ContasReceber = new Collection<ContasReceber>();
     }
 
+    [Key]
     [Column("vendaAnimalId")]
     public int VendaAnimalId { get; set; }
 
@@ -19,7 +21,7 @@ public class VendaAnimal
     public required string Descricao { get; set; }
 
     [Column("totalVenda")]
-    public double TotalVenda { get; set; }
+    public decimal TotalVenda { get; set; }
 
     [Column("dataVenda")]
     public DateOnly DataVenda { get; set; }
@@ -34,15 +36,15 @@ public class VendaAnimal
     public DateOnly DataRecebimento { get; set; }
 
     [Column("desconto")]
-    public double ValorDesconto { get; set; }
+    public decimal ValorDesconto { get; set; }
 
     [Column("mediaPeso")]
-    public double MediaPeso { get; set; }
+    public decimal MediaPeso { get; set; }
     
     public int FornecedorId { get; set; }
-    public Fornecedor Fornecedor { get; set; }
+    public Fornecedor? Fornecedor { get; set; }
 
     public ICollection<Animal>? Animais { get; set; }
-    public ICollection<ContasReceber>? ContasReceb { get; set; }
+    public ICollection<ContasReceber>? ContasReceber { get; set; }
 
 }

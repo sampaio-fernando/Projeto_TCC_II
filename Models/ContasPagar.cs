@@ -1,10 +1,12 @@
-﻿using System.ComponentModel.DataAnnotations.Schema;
+﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace AgroLeite.Models;
 
 [Table("ContasPagar")]
 public class ContasPagar
 {
+    [Key]
     [Column("contasPagarId")]
     public int ContasPagarId { get; set; }
 
@@ -21,7 +23,7 @@ public class ContasPagar
     public DateOnly DataVencimento { get; set; }
 
     [Column("valor")]
-    public double Valor {  get; set; }
+    public decimal Valor {  get; set; }
 
     [Column("status")]
     public bool Status {  get; set; }
@@ -35,6 +37,14 @@ public class ContasPagar
     [Column("observacao")]
     public string? Observacao { get; set; }
 
+    public MovimentacaoFinanceira? Movimentacao { get; set; }
+
     public int FornecedorId { get; set; }
     public Fornecedor? Fornecedor { get; set; }
+
+    public int UsuarioId { get; set; }
+    public Usuario? Usuario { get; set; }
+
+    public int EstoqueId { get; set; }
+    public EstoqueInsumo? EstoqueInsumo { get; set; }
 }

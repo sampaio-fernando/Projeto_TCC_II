@@ -3,7 +3,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace AgroLeite.Models;
 
-[Table("Insumo")]
+[Table("Insumos")]
 public class Insumo
 {
     public Insumo()
@@ -19,9 +19,6 @@ public class Insumo
 
     [Column("undMedida")]
     public required string UndMedida { get; set; }
-
-    [Column("categoria")]
-    public required string Categoria { get; set; }
 
     public int CategoriaInsumoId { get; set; }
     public CategoriaInsumo? CategoriaInsumo { get; set; }

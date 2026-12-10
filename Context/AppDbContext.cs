@@ -9,6 +9,21 @@ public class AppDbContext: DbContext
     {
         
     }
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        modelBuilder.Entity<AnimalProducaoDiaria>()
+            .HasKey(ap => new { ap.AnimalId, ap.ProducaoDiariaId });
+
+        modelBuilder.Entity<AnimalProducaoDiaria>()
+            .HasOne(ap => ap.Animal)
+            .WithMany(a => a.AnimalProducaoDiaria)
+            .HasForeignKey(ap => ap.AnimalId);
+
+        modelBuilder.Entity<AnimalProducaoDiaria>()
+            .HasOne(ap => ap.Producao)
+            .WithMany(p => p.AnimalProducaoDiaria)
+            .HasForeignKey(ap => ap.ProducaoDiariaId);
+    }
 
     public DbSet<Animal> Animais { get; set; }
     public DbSet<CategoriaAnimal> CategoriasAnimal { get; set; }
@@ -28,4 +43,6 @@ public class AppDbContext: DbContext
     public DbSet<Usuario> Usuarios { get; set; }
     public DbSet<VendaAnimal> VendasAnimais { get; set; }
     public DbSet<VendaProducao> VendasProducoes { get; set; }
+    public DbSet<AnimalProducaoDiaria> AnimalProducaoDiarias { get; set; }
+    public DbSet<MovimentacaoFinanceira> MovimentacoesFinanceiras { get; set; }
 }

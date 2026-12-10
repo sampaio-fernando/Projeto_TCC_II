@@ -1,21 +1,29 @@
-﻿using System.ComponentModel.DataAnnotations.Schema;
+﻿using System.Collections.ObjectModel;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace AgroLeite.Models;
 
 [Table("EstoqueInsumo")]
 public class EstoqueInsumo
 {
+    public EstoqueInsumo()
+    {
+        ContasPagar = new Collection<ContasPagar>();
+    }
+
+    [Key]
     [Column("estoqueInsumoId")]
     public int EstoqueInsumoId { get; set; }
 
     [Column("valor")]
-    public double ValorUnit { get; set; }
+    public decimal ValorUnit { get; set; }
 
     [Column("dtValidade")]
     public DateOnly DataValidade { get; set; }
 
     [Column("qtd")]
-    public double Quantidade { get; set; }
+    public decimal Quantidade { get; set; }
 
     [Column("dtVencimento")]
     public DateOnly DataVencimento { get; set; }
@@ -34,4 +42,7 @@ public class EstoqueInsumo
 
     public int PropriedadeId { get; set; }
     public Propriedade? Propriedade { get; set; }
+    public MovimentacaoFinanceira? Movimentacao { get; set; }
+
+    public ICollection<ContasPagar>? ContasPagar { get; set; }
 }

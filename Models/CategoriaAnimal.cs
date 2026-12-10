@@ -1,4 +1,5 @@
 ﻿using System.Collections.ObjectModel;
+using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace AgroLeite.Models;
@@ -12,6 +13,7 @@ public class CategoriaAnimal
         Animais = new Collection<Animal>();
     }
 
+    [Key]
     [Column("categAnimalId")]
     public int CategAnimalId { get; set; }
 

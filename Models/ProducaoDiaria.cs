@@ -1,5 +1,6 @@
 ﻿using Microsoft.VisualBasic;
 using System.Collections.ObjectModel;
+using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace AgroLeite.Models;
@@ -12,6 +13,7 @@ public class ProducaoDiaria
         AnimalProducaoDiaria = new Collection<AnimalProducaoDiaria>();
     }
 
+    [Key]
     [Column("prodDiariaId")]
     public int ProducaoDiariaId { get; set; }
 

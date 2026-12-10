@@ -1,4 +1,5 @@
 ﻿using System.Collections.ObjectModel;
+using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace AgroLeite.Models;
@@ -11,6 +12,7 @@ public class ProducaoMensal
         ProducoesDiaria = new Collection<ProducaoDiaria>();
     }
 
+    [Key]
     [Column("prodMensalId")]
     public int ProducaoMensalId { get; set; }
 
@@ -18,7 +20,7 @@ public class ProducaoMensal
     public required string Descricao { get; set; }
 
     [Column("valorTotal")]
-    public double ValorTotal { get; set; }
+    public decimal ValorTotal { get; set; }
 
     [Column("mesReferencia")]
     public required string MesReferencia { get; set; }
@@ -27,13 +29,13 @@ public class ProducaoMensal
     public int Ano { get; set; }
 
     [Column("valorLitro")]
-    public double ValorLitro { get; set; }
+    public decimal ValorLitro { get; set; }
 
     [Column("litragem")]
-    public double Litragem { get; set; }
+    public decimal Litragem { get; set; }
 
     [Column("mediaLitros")]
-    public double Media { get; set; }  
+    public decimal Media { get; set; }  
 
     public int VendaProducaoId { get; set; }
     public VendaProducao? VendaProducao { get; set; }

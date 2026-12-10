@@ -4,7 +4,7 @@ using System.Security.Cryptography.X509Certificates;
 
 namespace AgroLeite.Models;
 
-[Table("Endereco")]
+[Table("Enderecos")]
 public class Endereco
 {
     public Endereco() 
@@ -27,11 +27,11 @@ public class Endereco
     [Column("numero")]
     public int Numero { get; set; }
 
-    [Column("complemen")]
+    [Column("complemento")]
     public string? Complemento { get; set; }
 
     public int CidadeId { get; set; }
-    public Cidade Cidade { get; set; }
+    public Cidade? Cidade { get; set; }
 
     public ICollection<Fornecedor>? Fornecedores { get; set; }
 }

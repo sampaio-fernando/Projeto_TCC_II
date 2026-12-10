@@ -3,7 +3,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace AgroLeite.Models;
 
-[Table("Fornecedor")]
+[Table("Fornecedores")]
 public class Fornecedor
 {
     public Fornecedor()
@@ -37,9 +37,9 @@ public class Fornecedor
 
     [Column("telefone")]
     public string? Telefone { get; set; }
-
+        
     public int EnderecoId { get; set; }
-    public Endereco Endereco { get; set; }
+    public Endereco? Endereco { get; set; }
 
     public ICollection<VendaAnimal>? VendasAnimal { get; set; }
     public ICollection<VendaProducao>? VendasProducao { get; set; }

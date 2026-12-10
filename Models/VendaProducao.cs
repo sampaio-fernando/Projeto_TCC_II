@@ -1,16 +1,18 @@
 ﻿using System.Collections.ObjectModel;
+using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace AgroLeite.Models;
 
-[Table("VendaProducao")]
+[Table("VendasProducao")]
 public class VendaProducao
 {
     public VendaProducao() 
     {
-        VendasProducao = new Collection<VendaProducao>();
+        ProducaoMensal = new Collection<ProducaoMensal>();
     }
 
+    [Key]
     [Column("vendaProdId")]
     public int VendaProducaoId { get; set; }
 
@@ -21,13 +23,15 @@ public class VendaProducao
     public DateOnly Data { get; set; }
 
     [Column("desconto")]
-    public double ValorDesconto { get; set; }
+    public decimal ValorDesconto { get; set; }
 
     [Column("valorTotal")]
-    public double ValorTotal { get; set; }
+    public decimal ValorTotal { get; set; }
 
     public int FornecedorId { get; set; }
     public Fornecedor? Fornecedor { get; set; }
 
-    public ICollection<VendaProducao>? VendasProducao { get; set; }
+    public MovimentacaoFinanceira? Movimentacao { get; set; }
+
+    public ICollection<ProducaoMensal>?  ProducaoMensal { get; set; }
 }

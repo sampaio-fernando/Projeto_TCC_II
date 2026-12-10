@@ -1,11 +1,18 @@
-﻿using System.ComponentModel.DataAnnotations.Schema;
+﻿using System.Collections.ObjectModel;
+using System.ComponentModel.DataAnnotations.Schema;
 using System.Globalization;
 
 namespace AgroLeite.Models;
 
-[Table("Usuario")]
+[Table("Usuarios")]
 public class Usuario
 {
+    public Usuario()
+    {
+        ContasPagar = new Collection<ContasPagar>();
+        ContasReceber = new Collection<ContasReceber>();
+    }
+
     [Column("usuarioId")]
     public int UsuarioId { get; set; }
 
@@ -26,4 +33,8 @@ public class Usuario
 
     [Column("cargo")]
     public required string Cargo { get; set; }
+
+    public ICollection<ContasPagar> ContasPagar { get; set; }
+    public ICollection<ContasReceber> ContasReceber { get; set; }
+
 }

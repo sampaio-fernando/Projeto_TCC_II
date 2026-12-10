@@ -7,10 +7,10 @@ namespace AgroLeite.Models
     {
         [Column("animalId")]
         public int AnimalId { get; set; }
-        public Animal Animal { get; set; }
+        public Animal? Animal { get; set; }
 
         [Column("producaoDiariaId")]
         public int ProducaoDiariaId { get; set; }
-        public ProducaoDiaria Producao { get; set; }
+        public ProducaoDiaria? Producao { get; set; }
     }
 }

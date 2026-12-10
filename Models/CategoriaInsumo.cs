@@ -1,4 +1,5 @@
 ﻿using System.Collections.ObjectModel;
+using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Linq.Expressions;
 
@@ -12,6 +13,7 @@ public class CategoriaInsumo
         Insumos = new Collection<Insumo>();
     }
 
+    [Key]
     [Column("categInsumoId")]
     public int CategoriaInsumoId { get; set; }
 

@@ -8,7 +8,7 @@ public class Animal
 {
     public Animal()
     {
-        ProducoesDiaria = new Collection<ProducaoDiaria>();
+        AnimalProducaoDiaria = new Collection<AnimalProducaoDiaria>();
     }
 
     [Column("animalId")]
