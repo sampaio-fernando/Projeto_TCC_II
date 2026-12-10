@@ -16,22 +16,28 @@ public class EstoqueInsumo
     [Column("estoqueInsumoId")]
     public int EstoqueInsumoId { get; set; }
 
-    [Column("valor")]
+    [Column("valor", TypeName ="decimal(10,2)")]
+    [Required]
     public decimal ValorUnit { get; set; }
 
     [Column("dtValidade")]
+    [Required]
     public DateOnly DataValidade { get; set; }
 
-    [Column("qtd")]
+    [Column("qtd", TypeName ="decimal(10,2)")]
+    [Required]
     public decimal Quantidade { get; set; }
 
     [Column("dtVencimento")]
+    [Required]
     public DateOnly DataVencimento { get; set; }
 
     [Column("qtdParcela")]
+    [Required]
     public int QtdParcela { get; set; }
 
     [Column("formaPag")]
+    [StringLength(40)]
     public required string FormaPagamento { get; set; }
 
     public int InsumoId { get; set; }

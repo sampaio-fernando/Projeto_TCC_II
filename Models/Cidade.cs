@@ -1,4 +1,5 @@
 ﻿using System.Collections.ObjectModel;
+using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace AgroLeite.Models;
@@ -15,6 +16,7 @@ public class Cidade
     public int CidadeId { get; set; }
 
     [Column("nome")]
+    [StringLength(80)]
     public required string Nome { get; set; }
 
     public int EstadoId { get; set; }

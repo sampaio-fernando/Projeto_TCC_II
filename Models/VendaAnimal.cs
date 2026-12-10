@@ -18,27 +18,32 @@ public class VendaAnimal
     public int VendaAnimalId { get; set; }
 
     [Column("descricao")]
+    [StringLength(70)]
     public required string Descricao { get; set; }
 
-    [Column("totalVenda")]
+    [Column("totalVenda", TypeName ="decimal(10,2)")]
     public decimal TotalVenda { get; set; }
 
     [Column("dataVenda")]
+    [Required]
     public DateOnly DataVenda { get; set; }
 
     [Column("formaReceb")]
+    [StringLength(50)]
     public required string FormaRecebimento { get; set; }
 
     [Column("qtdParcela")]
+    [Required]
     public int QtdParcela { get; set; }
 
     [Column("dtRecebimento")]
+    [Required]
     public DateOnly DataRecebimento { get; set; }
 
-    [Column("desconto")]
+    [Column("desconto", TypeName ="decimal(10,2)")]
     public decimal ValorDesconto { get; set; }
 
-    [Column("mediaPeso")]
+    [Column("mediaPeso", TypeName = "decimal(10,2)")]
     public decimal MediaPeso { get; set; }
     
     public int FornecedorId { get; set; }

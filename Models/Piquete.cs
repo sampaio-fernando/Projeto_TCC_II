@@ -1,4 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations.Schema;
+﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace AgroLeite.Models;
 
@@ -9,15 +10,18 @@ public class Piquete
     public int PiqueteId { get; set; }
 
     [Column("descricao")]
+    [StringLength(40)]
     public required string Descricao { get; set; }
 
-    [Column("tamanho")]
-    public double Tamanho { get; set; }
+    [Column("tamanho", TypeName ="decimal(10,2)")]
+    public decimal Tamanho { get; set; }
 
     [Column("pastagem")]
+    [StringLength(60)]
     public string? TipoPastagem { get; set; }
 
     [Column("qtdAnimais")]
+    [Required]
     public int QtdAnimais { get; set; }
 
     public int PropriedadeId { get; set; }

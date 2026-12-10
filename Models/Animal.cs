@@ -1,4 +1,5 @@
 ﻿using System.Collections.ObjectModel;
+using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace AgroLeite.Models;
@@ -14,16 +15,20 @@ public class Animal
     [Column("animalId")]
     public int AnimalId { get; set; }
 
+
     [Column("identificacao")]
+    [StringLength(80)]
     public required string Identificacao { get; set; }
 
     [Column("dtNascimento")]
+    [Required]
     public DateOnly DataNascimento { get; set; }
 
     [Column("peso")]
     public double Peso { get; set; }
 
     [Column("status")]
+    [Required]
     public required string Status { get; set; }
 
     public int CategoriaId { get; set; }

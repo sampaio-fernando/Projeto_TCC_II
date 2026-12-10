@@ -17,15 +17,17 @@ public class VendaProducao
     public int VendaProducaoId { get; set; }
 
     [Column("observacao")]
+    [StringLength(80)]
     public required string Observacao { get; set; }
 
     [Column("data")]
+    [Required]
     public DateOnly Data { get; set; }
 
-    [Column("desconto")]
+    [Column("desconto", TypeName = "decimal(10,2)")]
     public decimal ValorDesconto { get; set; }
 
-    [Column("valorTotal")]
+    [Column("valorTotal", TypeName = "decimal(10,2)")]
     public decimal ValorTotal { get; set; }
 
     public int FornecedorId { get; set; }

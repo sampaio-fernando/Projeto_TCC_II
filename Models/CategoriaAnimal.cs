@@ -18,6 +18,7 @@ public class CategoriaAnimal
     public int CategAnimalId { get; set; }
 
     [Column("descricao")]
+    [StringLength(60)]
     public required string Descricao { get; set; }
 
     public ICollection<Animal>? Animais { get; set; }

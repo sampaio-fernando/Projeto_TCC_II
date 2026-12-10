@@ -18,6 +18,7 @@ public class CategoriaInsumo
     public int CategoriaInsumoId { get; set; }
 
     [Column("descricao")]
+    [StringLength(60)]
     public required string Descricao { get; set; }
 
     public ICollection<Insumo>? Insumos { get; set; }

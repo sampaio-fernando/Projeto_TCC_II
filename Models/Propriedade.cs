@@ -1,4 +1,5 @@
 ﻿using System.Collections.ObjectModel;
+using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace AgroLeite.Models;
@@ -17,15 +18,18 @@ public class Propriedade
     public int PropriedadeId { get; set; }
 
     [Column("descricao")]
+    [StringLength(60)]
     public required string Descricao { get; set; }
 
-    [Column("tamanho")]
-    public double Tamanho { get; set; }
+    [Column("tamanho", TypeName ="decimal(10,2)")]
+    public decimal Tamanho { get; set; }
 
     [Column("endereco")]
+    [StringLength(120)]
     public required string Endereco { get; set; }
 
     [Column("qtdAnimais")]
+    [Required]
     public int QtdAnimais { get; set; }
 
     public ICollection<Animal>? Animais { get; set; }
