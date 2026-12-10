@@ -40,7 +40,8 @@ namespace AgroLeite.Migrations
 
                     b.Property<string>("Identificacao")
                         .IsRequired()
-                        .HasColumnType("longtext")
+                        .HasMaxLength(80)
+                        .HasColumnType("varchar(80)")
                         .HasColumnName("identificacao");
 
                     b.Property<double>("Peso")
@@ -97,7 +98,8 @@ namespace AgroLeite.Migrations
 
                     b.Property<string>("Descricao")
                         .IsRequired()
-                        .HasColumnType("longtext")
+                        .HasMaxLength(60)
+                        .HasColumnType("varchar(60)")
                         .HasColumnName("descricao");
 
                     b.HasKey("CategAnimalId");
@@ -116,7 +118,8 @@ namespace AgroLeite.Migrations
 
                     b.Property<string>("Descricao")
                         .IsRequired()
-                        .HasColumnType("longtext")
+                        .HasMaxLength(60)
+                        .HasColumnType("varchar(60)")
                         .HasColumnName("descricao");
 
                     b.HasKey("CategoriaInsumoId");
@@ -138,7 +141,8 @@ namespace AgroLeite.Migrations
 
                     b.Property<string>("Nome")
                         .IsRequired()
-                        .HasColumnType("longtext")
+                        .HasMaxLength(80)
+                        .HasColumnType("varchar(80)")
                         .HasColumnName("nome");
 
                     b.HasKey("CidadeId");
@@ -159,7 +163,8 @@ namespace AgroLeite.Migrations
 
                     b.Property<string>("Categoria")
                         .IsRequired()
-                        .HasColumnType("longtext")
+                        .HasMaxLength(50)
+                        .HasColumnType("varchar(50)")
                         .HasColumnName("categoria");
 
                     b.Property<DateOnly>("DataEmissao")
@@ -172,7 +177,8 @@ namespace AgroLeite.Migrations
 
                     b.Property<string>("Descricao")
                         .IsRequired()
-                        .HasColumnType("longtext")
+                        .HasMaxLength(80)
+                        .HasColumnType("varchar(80)")
                         .HasColumnName("descricao");
 
                     b.Property<int>("EstoqueId")
@@ -182,14 +188,16 @@ namespace AgroLeite.Migrations
                         .HasColumnType("int");
 
                     b.Property<string>("FormaPagamento")
-                        .HasColumnType("longtext")
+                        .HasMaxLength(50)
+                        .HasColumnType("varchar(50)")
                         .HasColumnName("formaPagam");
 
                     b.Property<int>("FornecedorId")
                         .HasColumnType("int");
 
                     b.Property<string>("Observacao")
-                        .HasColumnType("longtext")
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)")
                         .HasColumnName("observacao");
 
                     b.Property<int>("QtdParcela")
@@ -204,7 +212,7 @@ namespace AgroLeite.Migrations
                         .HasColumnType("int");
 
                     b.Property<decimal>("Valor")
-                        .HasColumnType("decimal(65,30)")
+                        .HasColumnType("decimal(10,2)")
                         .HasColumnName("valor");
 
                     b.HasKey("ContasPagarId");
@@ -233,11 +241,13 @@ namespace AgroLeite.Migrations
 
                     b.Property<string>("Descricao")
                         .IsRequired()
-                        .HasColumnType("longtext")
+                        .HasMaxLength(80)
+                        .HasColumnType("varchar(80)")
                         .HasColumnName("descricao");
 
                     b.Property<string>("Parcela")
-                        .HasColumnType("longtext")
+                        .HasMaxLength(20)
+                        .HasColumnType("varchar(20)")
                         .HasColumnName("parcela");
 
                     b.Property<bool>("Status")
@@ -248,11 +258,11 @@ namespace AgroLeite.Migrations
                         .HasColumnType("int");
 
                     b.Property<decimal>("Valor")
-                        .HasColumnType("decimal(65,30)")
+                        .HasColumnType("decimal(10,2)")
                         .HasColumnName("valor");
 
                     b.Property<decimal>("ValorRecebido")
-                        .HasColumnType("decimal(65,30)")
+                        .HasColumnType("decimal(10,2)")
                         .HasColumnName("valorRecebido");
 
                     b.Property<int>("VendaAnimalId")
@@ -278,24 +288,28 @@ namespace AgroLeite.Migrations
 
                     b.Property<string>("Bairro")
                         .IsRequired()
-                        .HasColumnType("longtext")
+                        .HasMaxLength(60)
+                        .HasColumnType("varchar(60)")
                         .HasColumnName("bairro");
 
                     b.Property<string>("Cep")
                         .IsRequired()
-                        .HasColumnType("longtext")
+                        .HasMaxLength(15)
+                        .HasColumnType("varchar(15)")
                         .HasColumnName("cep");
 
                     b.Property<int>("CidadeId")
                         .HasColumnType("int");
 
                     b.Property<string>("Complemento")
-                        .HasColumnType("longtext")
+                        .HasMaxLength(60)
+                        .HasColumnType("varchar(60)")
                         .HasColumnName("complemento");
 
                     b.Property<string>("Logradouro")
                         .IsRequired()
-                        .HasColumnType("longtext")
+                        .HasMaxLength(60)
+                        .HasColumnType("varchar(60)")
                         .HasColumnName("logradouro");
 
                     b.Property<int>("Numero")
@@ -320,12 +334,14 @@ namespace AgroLeite.Migrations
 
                     b.Property<string>("Nome")
                         .IsRequired()
-                        .HasColumnType("longtext")
+                        .HasMaxLength(50)
+                        .HasColumnType("varchar(50)")
                         .HasColumnName("nome");
 
                     b.Property<string>("Uf")
                         .IsRequired()
-                        .HasColumnType("longtext")
+                        .HasMaxLength(6)
+                        .HasColumnType("varchar(6)")
                         .HasColumnName("uf");
 
                     b.HasKey("EstadoId");
@@ -352,7 +368,8 @@ namespace AgroLeite.Migrations
 
                     b.Property<string>("FormaPagamento")
                         .IsRequired()
-                        .HasColumnType("longtext")
+                        .HasMaxLength(40)
+                        .HasColumnType("varchar(40)")
                         .HasColumnName("formaPag");
 
                     b.Property<int>("FornecedorId")
@@ -372,11 +389,11 @@ namespace AgroLeite.Migrations
                         .HasColumnName("qtdParcela");
 
                     b.Property<decimal>("Quantidade")
-                        .HasColumnType("decimal(65,30)")
+                        .HasColumnType("decimal(10,2)")
                         .HasColumnName("qtd");
 
                     b.Property<decimal>("ValorUnit")
-                        .HasColumnType("decimal(65,30)")
+                        .HasColumnType("decimal(10,2)")
                         .HasColumnName("valor");
 
                     b.HasKey("EstoqueInsumoId");
@@ -402,16 +419,19 @@ namespace AgroLeite.Migrations
                     MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("FornecedorId"));
 
                     b.Property<string>("Celular")
-                        .HasColumnType("longtext")
+                        .HasMaxLength(40)
+                        .HasColumnType("varchar(40)")
                         .HasColumnName("celular");
 
                     b.Property<string>("CnpjCpf")
                         .IsRequired()
-                        .HasColumnType("longtext")
+                        .HasMaxLength(40)
+                        .HasColumnType("varchar(40)")
                         .HasColumnName("cnpjCpf");
 
                     b.Property<string>("Email")
-                        .HasColumnType("longtext")
+                        .HasMaxLength(80)
+                        .HasColumnType("varchar(80)")
                         .HasColumnName("email");
 
                     b.Property<int>("EnderecoId")
@@ -419,21 +439,25 @@ namespace AgroLeite.Migrations
 
                     b.Property<string>("Fantasia")
                         .IsRequired()
-                        .HasColumnType("longtext")
+                        .HasMaxLength(90)
+                        .HasColumnType("varchar(90)")
                         .HasColumnName("fantasia");
 
                     b.Property<string>("Personalidade")
                         .IsRequired()
-                        .HasColumnType("longtext")
+                        .HasMaxLength(40)
+                        .HasColumnType("varchar(40)")
                         .HasColumnName("personalidade");
 
                     b.Property<string>("RazaoSocial")
                         .IsRequired()
-                        .HasColumnType("longtext")
+                        .HasMaxLength(80)
+                        .HasColumnType("varchar(80)")
                         .HasColumnName("razaoSocial");
 
                     b.Property<string>("Telefone")
-                        .HasColumnType("longtext")
+                        .HasMaxLength(40)
+                        .HasColumnType("varchar(40)")
                         .HasColumnName("telefone");
 
                     b.HasKey("FornecedorId");
@@ -457,12 +481,14 @@ namespace AgroLeite.Migrations
 
                     b.Property<string>("Descricao")
                         .IsRequired()
-                        .HasColumnType("longtext")
+                        .HasMaxLength(80)
+                        .HasColumnType("varchar(80)")
                         .HasColumnName("descricao");
 
                     b.Property<string>("UndMedida")
                         .IsRequired()
-                        .HasColumnType("longtext")
+                        .HasMaxLength(30)
+                        .HasColumnType("varchar(30)")
                         .HasColumnName("undMedida");
 
                     b.HasKey("InsumoId");
@@ -493,15 +519,17 @@ namespace AgroLeite.Migrations
 
                     b.Property<string>("Descricao")
                         .IsRequired()
-                        .HasColumnType("longtext")
+                        .HasMaxLength(70)
+                        .HasColumnType("varchar(70)")
                         .HasColumnName("descricao");
 
                     b.Property<string>("Observacao")
-                        .HasColumnType("longtext")
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)")
                         .HasColumnName("observacao");
 
                     b.Property<decimal>("Valor")
-                        .HasColumnType("decimal(65,30)")
+                        .HasColumnType("decimal(10,2)")
                         .HasColumnName("valor");
 
                     b.Property<int>("VendaProducaoId")
@@ -509,7 +537,8 @@ namespace AgroLeite.Migrations
 
                     b.Property<string>("tipo")
                         .IsRequired()
-                        .HasColumnType("longtext")
+                        .HasMaxLength(40)
+                        .HasColumnType("varchar(40)")
                         .HasColumnName("tipo");
 
                     b.HasKey("MovimentacaoId");
@@ -537,7 +566,8 @@ namespace AgroLeite.Migrations
 
                     b.Property<string>("Descricao")
                         .IsRequired()
-                        .HasColumnType("longtext")
+                        .HasMaxLength(40)
+                        .HasColumnType("varchar(40)")
                         .HasColumnName("descricao");
 
                     b.Property<int>("PropriedadeId")
@@ -547,12 +577,13 @@ namespace AgroLeite.Migrations
                         .HasColumnType("int")
                         .HasColumnName("qtdAnimais");
 
-                    b.Property<double>("Tamanho")
-                        .HasColumnType("double")
+                    b.Property<decimal>("Tamanho")
+                        .HasColumnType("decimal(10,2)")
                         .HasColumnName("tamanho");
 
                     b.Property<string>("TipoPastagem")
-                        .HasColumnType("longtext")
+                        .HasMaxLength(60)
+                        .HasColumnType("varchar(60)")
                         .HasColumnName("pastagem");
 
                     b.HasKey("PiqueteId");
@@ -577,22 +608,24 @@ namespace AgroLeite.Migrations
 
                     b.Property<string>("Descricao")
                         .IsRequired()
-                        .HasColumnType("longtext")
+                        .HasMaxLength(80)
+                        .HasColumnType("varchar(80)")
                         .HasColumnName("descricao");
 
                     b.Property<decimal>("MediaAnimal")
-                        .HasColumnType("decimal(65,30)")
+                        .HasColumnType("decimal(10,2)")
                         .HasColumnName("media");
 
                     b.Property<string>("Observacao")
-                        .HasColumnType("longtext")
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)")
                         .HasColumnName("observacao");
 
                     b.Property<int>("ProducaoMensalId")
                         .HasColumnType("int");
 
                     b.Property<decimal>("QtdLitros")
-                        .HasColumnType("decimal(65,30)")
+                        .HasColumnType("decimal(10,2)")
                         .HasColumnName("qtdLitros");
 
                     b.Property<int>("QtdVacas")
@@ -621,28 +654,30 @@ namespace AgroLeite.Migrations
 
                     b.Property<string>("Descricao")
                         .IsRequired()
-                        .HasColumnType("longtext")
+                        .HasMaxLength(80)
+                        .HasColumnType("varchar(80)")
                         .HasColumnName("descricao");
 
                     b.Property<decimal>("Litragem")
-                        .HasColumnType("decimal(65,30)")
+                        .HasColumnType("decimal(10,2)")
                         .HasColumnName("litragem");
 
                     b.Property<decimal>("Media")
-                        .HasColumnType("decimal(65,30)")
+                        .HasColumnType("decimal(10,2)")
                         .HasColumnName("mediaLitros");
 
                     b.Property<string>("MesReferencia")
                         .IsRequired()
-                        .HasColumnType("longtext")
+                        .HasMaxLength(40)
+                        .HasColumnType("varchar(40)")
                         .HasColumnName("mesReferencia");
 
                     b.Property<decimal>("ValorLitro")
-                        .HasColumnType("decimal(65,30)")
+                        .HasColumnType("decimal(10,2)")
                         .HasColumnName("valorLitro");
 
                     b.Property<decimal>("ValorTotal")
-                        .HasColumnType("decimal(65,30)")
+                        .HasColumnType("decimal(10,2)")
                         .HasColumnName("valorTotal");
 
                     b.Property<int>("VendaProducaoId")
@@ -666,20 +701,22 @@ namespace AgroLeite.Migrations
 
                     b.Property<string>("Descricao")
                         .IsRequired()
-                        .HasColumnType("longtext")
+                        .HasMaxLength(60)
+                        .HasColumnType("varchar(60)")
                         .HasColumnName("descricao");
 
                     b.Property<string>("Endereco")
                         .IsRequired()
-                        .HasColumnType("longtext")
+                        .HasMaxLength(120)
+                        .HasColumnType("varchar(120)")
                         .HasColumnName("endereco");
 
                     b.Property<int>("QtdAnimais")
                         .HasColumnType("int")
                         .HasColumnName("qtdAnimais");
 
-                    b.Property<double>("Tamanho")
-                        .HasColumnType("double")
+                    b.Property<decimal>("Tamanho")
+                        .HasColumnType("decimal(10,2)")
                         .HasColumnName("tamanho");
 
                     b.HasKey("PropriedadeId");
@@ -698,12 +735,14 @@ namespace AgroLeite.Migrations
 
                     b.Property<string>("Cargo")
                         .IsRequired()
-                        .HasColumnType("longtext")
+                        .HasMaxLength(50)
+                        .HasColumnType("varchar(50)")
                         .HasColumnName("cargo");
 
                     b.Property<string>("Celular")
                         .IsRequired()
-                        .HasColumnType("longtext")
+                        .HasMaxLength(40)
+                        .HasColumnType("varchar(40)")
                         .HasColumnName("celular");
 
                     b.Property<DateOnly>("DataNascimento")
@@ -712,17 +751,20 @@ namespace AgroLeite.Migrations
 
                     b.Property<string>("Email")
                         .IsRequired()
-                        .HasColumnType("longtext")
+                        .HasMaxLength(80)
+                        .HasColumnType("varchar(80)")
                         .HasColumnName("email");
 
                     b.Property<string>("Genero")
                         .IsRequired()
-                        .HasColumnType("longtext")
+                        .HasMaxLength(20)
+                        .HasColumnType("varchar(20)")
                         .HasColumnName("genero");
 
                     b.Property<string>("Nome")
                         .IsRequired()
-                        .HasColumnType("longtext")
+                        .HasMaxLength(65)
+                        .HasColumnType("varchar(65)")
                         .HasColumnName("nome");
 
                     b.HasKey("UsuarioId");
@@ -749,19 +791,21 @@ namespace AgroLeite.Migrations
 
                     b.Property<string>("Descricao")
                         .IsRequired()
-                        .HasColumnType("longtext")
+                        .HasMaxLength(70)
+                        .HasColumnType("varchar(70)")
                         .HasColumnName("descricao");
 
                     b.Property<string>("FormaRecebimento")
                         .IsRequired()
-                        .HasColumnType("longtext")
+                        .HasMaxLength(50)
+                        .HasColumnType("varchar(50)")
                         .HasColumnName("formaReceb");
 
                     b.Property<int>("FornecedorId")
                         .HasColumnType("int");
 
                     b.Property<decimal>("MediaPeso")
-                        .HasColumnType("decimal(65,30)")
+                        .HasColumnType("decimal(10,2)")
                         .HasColumnName("mediaPeso");
 
                     b.Property<int>("QtdParcela")
@@ -769,11 +813,11 @@ namespace AgroLeite.Migrations
                         .HasColumnName("qtdParcela");
 
                     b.Property<decimal>("TotalVenda")
-                        .HasColumnType("decimal(65,30)")
+                        .HasColumnType("decimal(10,2)")
                         .HasColumnName("totalVenda");
 
                     b.Property<decimal>("ValorDesconto")
-                        .HasColumnType("decimal(65,30)")
+                        .HasColumnType("decimal(10,2)")
                         .HasColumnName("desconto");
 
                     b.HasKey("VendaAnimalId");
@@ -801,15 +845,16 @@ namespace AgroLeite.Migrations
 
                     b.Property<string>("Observacao")
                         .IsRequired()
-                        .HasColumnType("longtext")
+                        .HasMaxLength(80)
+                        .HasColumnType("varchar(80)")
                         .HasColumnName("observacao");
 
                     b.Property<decimal>("ValorDesconto")
-                        .HasColumnType("decimal(65,30)")
+                        .HasColumnType("decimal(10,2)")
                         .HasColumnName("desconto");
 
                     b.Property<decimal>("ValorTotal")
-                        .HasColumnType("decimal(65,30)")
+                        .HasColumnType("decimal(10,2)")
                         .HasColumnName("valorTotal");
 
                     b.HasKey("VendaProducaoId");
