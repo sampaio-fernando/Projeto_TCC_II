@@ -26,7 +26,7 @@ namespace AgroLeite.Controllers
             return categAnimal;
         }
 
-        [HttpGet("{id:int}")]
+        [HttpGet("{id:int}", Name ="ObterCategoria")]
         public ActionResult<CategoriaAnimal> GetId(int id) 
         {
             var categAnimal = _context.CategoriasAnimal.FirstOrDefault(ca => ca.CategAnimalId == id);
@@ -35,6 +35,20 @@ namespace AgroLeite.Controllers
                 return NotFound("Categoria não encontrada...");
             }
             return categAnimal;
+        }
+
+        [HttpPost]
+        public ActionResult CriarCategoria(CategoriaAnimal categoria)
+        {
+            if(categoria is null)
+            {
+                return BadRequest();
+            }
+            _context.CategoriasAnimal.Add(categoria);
+            _context.SaveChanges();
+
+            return CreatedAtRoute("ObterCategoria", 
+                new {id = categoria.CategAnimalId}, categoria);
         }
     }
 }
