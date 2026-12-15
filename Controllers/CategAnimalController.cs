@@ -2,6 +2,7 @@
 using AgroLeite.Models;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 namespace AgroLeite.Controllers
 {
@@ -49,6 +50,35 @@ namespace AgroLeite.Controllers
 
             return CreatedAtRoute("ObterCategoria", 
                 new {id = categoria.CategAnimalId}, categoria);
+        }
+
+        [HttpPut("{id:int}")]
+        public ActionResult AtualizarCategAnimal(int id, CategoriaAnimal categoria)
+        {
+            if (id != categoria.CategAnimalId)
+            {
+                return BadRequest("Os registros não coincidem...");
+            }
+
+            _context.Entry(categoria).State = EntityState.Modified;
+            _context.SaveChanges();
+            
+            return Ok(categoria);
+        }
+
+        [HttpDelete("{id:int}")]
+        public ActionResult RemoverCategAnimal(int id)
+        {
+            var categoria = _context.CategoriasAnimal.FirstOrDefault(x => x.CategAnimalId == id);
+
+            if (categoria is null){
+                return NotFound("Registro não encontrado");
+            }
+
+            _context.CategoriasAnimal.Remove(categoria);
+            _context.SaveChanges();
+
+            return Ok(categoria);
         }
     }
 }
